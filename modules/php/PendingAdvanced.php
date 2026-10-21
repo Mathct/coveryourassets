@@ -304,7 +304,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -320,7 +320,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -349,7 +349,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -365,7 +365,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -418,7 +418,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
             $need_cards = 6 - $count_hand_cards;
 
-            if($count_deck >= $need_cards)
+            if(($count_deck >= $need_cards)&&($need_cards >= 1))
             {
                 $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                 $g->deck->inc(-$need_cards);
@@ -434,7 +434,7 @@ trait PendingAdvancedTrait  // ATTENTION
                         ]
                     );
             }
-            if (($count_deck < $need_cards)&&($count_deck >= 1))
+            if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
             {
                 $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                 $g->deck->set(0);
@@ -462,7 +462,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                     $g->deck->inc(-$need_cards);
@@ -478,7 +478,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                     $g->deck->set(0);
@@ -568,7 +568,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -584,7 +584,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -626,7 +626,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -642,7 +642,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -747,7 +747,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -763,7 +763,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -800,7 +800,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -816,7 +816,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -891,7 +891,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -907,7 +907,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -935,7 +935,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -951,7 +951,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -1133,7 +1133,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -1149,7 +1149,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -1177,7 +1177,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -1193,7 +1193,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -1380,7 +1380,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -1396,7 +1396,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -1424,7 +1424,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -1440,7 +1440,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -1536,7 +1536,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $need_cards = 6 - $count_hand_cards;
 
-                if($count_deck >= $need_cards)
+                if(($count_deck >= $need_cards)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
@@ -1552,7 +1552,7 @@ trait PendingAdvancedTrait  // ATTENTION
                             ]
                         );
                 }
-                if (($count_deck < $need_cards)&&($count_deck >= 1))
+                if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
@@ -1580,7 +1580,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                     $need_cards = 6 - $count_hand_cards;
 
-                    if($count_deck >= $need_cards)
+                    if(($count_deck >= $need_cards)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
@@ -1596,7 +1596,7 @@ trait PendingAdvancedTrait  // ATTENTION
                                 ]
                             );
                     }
-                    if (($count_deck < $need_cards)&&($count_deck >= 1))
+                    if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
@@ -2967,7 +2967,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $count_deck = count($g->getObjectListFromDB( "SELECT `card_id` `id` FROM cards WHERE card_location = 'deck'", true ));
             $draw = 0;
 
-            if(($draw_attaquant < 6)&&($count_deck >= 1))
+            if(($draw_attaquant >= 1)&&($count_deck >= 1))
             {
                 if($count_deck >= $draw_attaquant)
                 {
@@ -2996,7 +2996,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $count_deck = count($g->getObjectListFromDB( "SELECT `card_id` `id` FROM cards WHERE card_location = 'deck'", true ));
             $draw = 0;
 
-            if(($draw_defenseur_first_turn < 6)&&($count_deck >= 1)&&($defenseur_first_turn != 0))
+            if(($draw_defenseur_first_turn >= 1)&&($count_deck >= 1)&&($defenseur_first_turn != 0))
             {
                 if($count_deck >= $draw_defenseur_first_turn)
                 {
@@ -3025,7 +3025,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $count_deck = count($g->getObjectListFromDB( "SELECT `card_id` `id` FROM cards WHERE card_location = 'deck'", true ));
             $draw = 0;
 
-            if(($draw_defenseur < 6)&&($count_deck >= 1))
+            if(($draw_defenseur >= 1)&&($count_deck >= 1))
             {
                 if($count_deck >= $draw_defenseur)
                 {

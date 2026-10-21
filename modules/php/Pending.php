@@ -345,7 +345,7 @@ class Pending extends Game
 
             $need_cards = 5 - $count_hand_cards;
 
-            if($count_deck >= $need_cards)
+            if(($count_deck >= $need_cards)&&($need_cards >= 1))
             {
                 $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                 $g->deck->inc(-$need_cards);
@@ -361,7 +361,7 @@ class Pending extends Game
                         ]
                     );
             }
-            if (($count_deck < $need_cards)&&($count_deck >= 1))
+            if (($count_deck < $need_cards)&&($count_deck >= 1)&&($need_cards >= 1))
             {
                 $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                 $g->deck->set(0);
@@ -904,7 +904,7 @@ class Pending extends Game
         $count_deck = count($g->getObjectListFromDB( "SELECT `card_id` `id` FROM cards WHERE card_location = 'deck'", true ));
         $draw = 0;
 
-        if(($draw_attaquant < 5)&&($count_deck >= 1))
+        if(($draw_attaquant >= 1)&&($count_deck >= 1))
         {
             if($count_deck >= $draw_attaquant)
             {
@@ -933,7 +933,7 @@ class Pending extends Game
         $count_deck = count($g->getObjectListFromDB( "SELECT `card_id` `id` FROM cards WHERE card_location = 'deck'", true ));
         $draw = 0;
 
-        if(($draw_defenseur < 5)&&($count_deck >= 1))
+        if(($draw_defenseur >= 1)&&($count_deck >= 1))
         {
             if($count_deck >= $draw_defenseur)
             {
