@@ -1275,8 +1275,22 @@ export class Game {
 
       const board = document.getElementById(`board_id`);
       // help_btn
+
+      let mode = '';
+      
+      if (this.gamedatas.mode == 1)
+      {
+        mode = _('Advanced Mode Disabled');
+      }
+
+      if (this.gamedatas.mode == 2)
+      {
+        mode = _('Advanced Mode Enabled');
+      }
+   
       board.insertAdjacentHTML("beforeend", `
               <div id="aide_btn" class="aide_btn">?</div>
+              <div id="info_mode" class="info_mode">${mode}</div>
       `);
 
       let description_condition = '';

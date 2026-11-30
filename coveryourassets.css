@@ -773,6 +773,17 @@ body {
   color: red;
 }
 
+.info_mode {
+  top: 18px;
+  right: 75px;
+  display: flex;
+  font-weight: bold;
+  position: absolute;
+  width: 128px;
+  text-align: center;
+  color: white;
+}
+
 .aide_container {
   background-color: rgba(0, 0, 0, 0.5);
   position: absolute;
