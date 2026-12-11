@@ -2405,7 +2405,8 @@ trait PendingAdvancedTrait  // ATTENTION
 
         
 
-        $handCards = game::$instance->cards_DB->getCardsInLocation('hand', $defenseur);
+        // main du joueur qui répond à la Penny Jar (défenseur, ou attaquant si la Penny Jar vient du défenseur)
+        $handCards = game::$instance->cards_DB->getCardsInLocation('hand', $this->player_id);
 
         $assetCounts = [];
         $jokerCount = 0;
@@ -2498,16 +2499,23 @@ trait PendingAdvancedTrait  // ATTENTION
                 $id2 = (int)$ids[1];
             }
 
+            // Le joueur qui répond peut être le défenseur (cas habituel) ou l'attaquant (Penny Jar jouée par le défenseur)
+            $attaquant = game::$instance->getGameStateValue("attaquant");
+            $defenseur = game::$instance->getGameStateValue("defenseur");
+            $is_attack = ($this->player_id == $attaquant);
+            $location = $is_attack ? 'challenge_attack' : 'challenge_defense';
+            $next_player = $is_attack ? $defenseur : $attaquant;
+
             if($countIds == 1)
             {
                 $card = $g->cards_DB->getCard($id1);
-                $position = count($g->getObjectListFromDB( "SELECT card_id FROM cards WHERE card_location = 'challenge_defense'", true ));
+                $position = count($g->getObjectListFromDB( "SELECT card_id FROM cards WHERE card_location = '{$location}'", true ));
                 $new_position = $position + 1;
-                $g->cards_DB->moveCard($id1, 'challenge_defense', $this->player_id);
+                $g->cards_DB->moveCard($id1, $location, $this->player_id);
                 $g->DbQuery("UPDATE cards SET position = {$new_position} WHERE card_id = {$id1}");
                 $txt = clienttranslate('${player_name} responds to the challenge with: ${log}');
                 $g->notify->all(
-                    "cardMoveChallengeDefense",
+                    $is_attack ? "cardMoveChallengeAttack" : "cardMoveChallengeDefense",
                     $txt,
                     [
                         'player_id' => $this->player_id,
@@ -2517,8 +2525,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 );
 
                 $g->hand->inc($this->player_id, -1);
-                $attaquant = game::$instance->getGameStateValue("attaquant");
-                $g->addPending($attaquant, "Challenge2Step3", $parg1);
+                $g->addPending($next_player, "Challenge2Step3", $parg1);
             }
 
 
@@ -2540,21 +2547,21 @@ trait PendingAdvancedTrait  // ATTENTION
                     $card2 = $card1select;
                 }
 
-                $position = count($g->getObjectListFromDB( "SELECT card_id FROM cards WHERE card_location = 'challenge_defense'", true ));
+                $position = count($g->getObjectListFromDB( "SELECT card_id FROM cards WHERE card_location = '{$location}'", true ));
                 $new_position1 = $position + 1;
                 $new_position2 = $position + 2;
-                
-                $g->cards_DB->moveCard($card1['id'], 'challenge_defense', $this->player_id);
+
+                $g->cards_DB->moveCard($card1['id'], $location, $this->player_id);
                 $g->DbQuery("UPDATE cards SET position = {$new_position1} WHERE card_id = {$card1['id']}");
 
-                $g->cards_DB->moveCard($card2['id'], 'challenge_defense', $this->player_id);
+                $g->cards_DB->moveCard($card2['id'], $location, $this->player_id);
                 $g->DbQuery("UPDATE cards SET position = {$new_position2} WHERE card_id = {$card2['id']}");
 
-            
+
 
                 $txt = clienttranslate('${player_name} responds to the challenge with: ${log}');
                 $g->notify->all(
-                    "cardMoveChallengeDefense2",
+                    $is_attack ? "cardMoveChallengeAttack2" : "cardMoveChallengeDefense2",
                     $txt,
                     [
                         'player_id' => $this->player_id,
@@ -2566,9 +2573,8 @@ trait PendingAdvancedTrait  // ATTENTION
                 );
 
                 $g->hand->inc($this->player_id, -2);
-                
-                $attaquant = game::$instance->getGameStateValue("attaquant");
-                $g->addPending($attaquant, "Challenge2Step3", $parg1);
+
+                $g->addPending($next_player, "Challenge2Step3", $parg1);
             }
             
         }
@@ -2627,7 +2633,8 @@ trait PendingAdvancedTrait  // ATTENTION
                 $ret["selectable"][] = 'my_cards_item_'.$handCard['id'];
             }
 
-            if($handCard['type'] == 12 || $handCard['type'] == 13)
+            // Wilds : Silver, Gold et Penny Jar (la Penny Jar compte pour 2 Wilds, en attaque comme en défense)
+            elseif($handCard['type'] == 11 || $handCard['type'] == 12 || $handCard['type'] == 13)
             {
                 $ret["selectable"][] = 'my_cards_item_'.$handCard['id'];
             }
@@ -2683,7 +2690,9 @@ trait PendingAdvancedTrait  // ATTENTION
                 ]
             );
             $g->hand->inc($this->player_id, -1);
-            $g->addPending($defenseur, "Challenge2Step3", $parg1);
+            // Penny Jar = 2 Wilds : l'adversaire doit répondre avec 2 cartes ou une Penny Jar
+            $next = ($card['type'] == 11) ? "Challenge2Step3v2" : "Challenge2Step3";
+            $g->addPending($defenseur, $next, $parg1);
         }
 
         if($defenseur == $this->player_id)
@@ -2703,7 +2712,9 @@ trait PendingAdvancedTrait  // ATTENTION
                 ]
             );
             $g->hand->inc($this->player_id, -1);
-            $g->addPending($attaquant, "Challenge2Step3", $parg1);
+            // Penny Jar = 2 Wilds : l'adversaire doit répondre avec 2 cartes ou une Penny Jar
+            $next = ($card['type'] == 11) ? "Challenge2Step3v2" : "Challenge2Step3";
+            $g->addPending($attaquant, $next, $parg1);
         }
 
         }

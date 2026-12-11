@@ -100,7 +100,8 @@ class NormalTurn extends GameState
      */
     function zombie(int $playerId)
     {
-        // Example of zombie level 0: return NextPlayer::class; or $this->actPass($playerId);
+        // Mode zombie : on vide la file pending, l'état Pending (file vide) met fin à la partie (état 99)
+        $this->game->DbQuery("DELETE FROM `pending`");
         return Pending::class;
         // Example of zombie level 1:
         //$args = $this->getArgs();
