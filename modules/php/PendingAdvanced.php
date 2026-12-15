@@ -308,7 +308,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -324,7 +324,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -353,7 +353,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -369,7 +369,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -422,7 +422,7 @@ trait PendingAdvancedTrait  // ATTENTION
             {
                 $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                 $g->deck->inc(-$need_cards);
-                $g->hand->inc($this->player_id, $need_cards);
+                $this->syncHand($this->player_id);
 
                 $g->notify->player(
                         $this->player_id,
@@ -438,7 +438,7 @@ trait PendingAdvancedTrait  // ATTENTION
             {
                 $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                 $g->deck->set(0);
-                $g->hand->inc($this->player_id, $count_deck);
+                $this->syncHand($this->player_id);
 
                 $g->notify->player(
                         $this->player_id,
@@ -466,7 +466,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($last_defenseur, $need_cards);
+                    $this->syncHand($last_defenseur);
 
                     $g->notify->player(
                             $last_defenseur,
@@ -482,7 +482,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                     $g->deck->set(0);
-                    $g->hand->inc($last_defenseur, $count_deck);
+                    $this->syncHand($last_defenseur);
 
                     $g->notify->player(
                             $last_defenseur,
@@ -550,15 +550,15 @@ trait PendingAdvancedTrait  // ATTENTION
             );
 
             $this->majSetCounters($this->player_id);
-            $g->set->inc($this->player_id, 1);
+            $this->syncSet($this->player_id);
             $this->Lock();
             if($discard == 0)
             {
-                $g->hand->inc($this->player_id, -2);
+                $this->syncHand($this->player_id);
             }
             else
             {
-                $g->hand->inc($this->player_id, -1);
+                $this->syncHand($this->player_id);
             }
 
             if($this->player_turn == 2)
@@ -572,7 +572,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -588,7 +588,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -630,7 +630,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -646,7 +646,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -733,14 +733,14 @@ trait PendingAdvancedTrait  // ATTENTION
                 }
 
                 else {
-                    $g->hand->inc($this->player_id, -1);
+                    $this->syncHand($this->player_id);
                 }
 
             }
 
             if($this->player_turn == 2)
             {
-                $g->hand->inc($this->player_id, -1);
+                $this->syncHand($this->player_id);
 
                 $handCards = game::$instance->cards_DB->getCardsInLocation('hand', $this->player_id);
                 $count_hand_cards = count($handCards);
@@ -751,7 +751,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -767,7 +767,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -804,7 +804,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -820,7 +820,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -848,7 +848,6 @@ trait PendingAdvancedTrait  // ATTENTION
 
         if($varg1 == 'improve_btn') 
         {
-            $g->hand->inc($this->player_id, -1);
             $max_position = $g->getUniqueValueFromDB("SELECT MAX(position) AS valeur_max FROM cards WHERE card_location = 'set' AND card_location_arg = '{$this->player_id}'");
             $ids = explode('_', $varg2);
             $id1 = (int) $ids[0];
@@ -860,6 +859,7 @@ trait PendingAdvancedTrait  // ATTENTION
             );
 
             $g->cards_DB->moveCard($id1, 'set', $this->player_id);
+            $this->syncHand($this->player_id);
 
 
             $txt = clienttranslate('${player_name} improve the last set with: ${log}');
@@ -895,7 +895,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -911,7 +911,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -939,7 +939,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -955,7 +955,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1113,7 +1113,7 @@ trait PendingAdvancedTrait  // ATTENTION
             );
 
 
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
 
             $this->majSetCounters($this->player_id);
             $this->majSetCounters($player);
@@ -1137,7 +1137,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -1153,7 +1153,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -1181,7 +1181,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1197,7 +1197,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1365,7 +1365,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $this->majSetCounters($player);
             $this->Lock();
 
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             
             if($this->player_turn == 1)
             {
@@ -1384,7 +1384,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -1400,7 +1400,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -1428,7 +1428,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1444,7 +1444,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1521,7 +1521,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $this->majSetCounters($player);
             $this->Lock();
 
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             
             if($this->player_turn == 1)
             {
@@ -1540,7 +1540,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                     $g->deck->inc(-$need_cards);
-                    $g->hand->inc($this->player_id, $need_cards);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -1556,7 +1556,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 {
                     $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                     $g->deck->set(0);
-                    $g->hand->inc($this->player_id, $count_deck);
+                    $this->syncHand($this->player_id);
 
                     $g->notify->player(
                             $this->player_id,
@@ -1584,7 +1584,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $last_defenseur);
                         $g->deck->inc(-$need_cards);
-                        $g->hand->inc($last_defenseur, $need_cards);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1600,7 +1600,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     {
                         $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $last_defenseur);
                         $g->deck->set(0);
-                        $g->hand->inc($last_defenseur, $count_deck);
+                        $this->syncHand($last_defenseur);
 
                         $g->notify->player(
                                 $last_defenseur,
@@ -1858,9 +1858,9 @@ trait PendingAdvancedTrait  // ATTENTION
    
         $last_set = game::$instance->getObjectFromDB( "SELECT `card_id` `id`, `card_type` `type`, `card_type_arg` `type_arg`, `card_location` `location`, `card_location_arg` `location_arg`, `position` `position` FROM `cards` WHERE `card_location` ='set' AND `card_location_arg`='{$opponent}' AND position = '{$nb_set}' ORDER BY card_type ASC LIMIT 1");
         
-        if(isset($assetCounts[$last_set['type']]))
+        if($last_set && isset($assetCounts[$last_set['type']]))
         {
-            
+
             if(($assetCounts[$last_set['type']] >= 1))
             {
                 $challenge_last_set = 1;
@@ -1878,7 +1878,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $challenge_last_set = 1;
         }
 
-        if($challenge_last_set == 1)
+        if(($challenge_last_set == 1) && $last_set)
         {
             if($nb_set % 2 == 0)
                 {
@@ -1899,7 +1899,7 @@ trait PendingAdvancedTrait  // ATTENTION
             $set = $nb_set - 1;
             $second_last_set = game::$instance->getObjectFromDB( "SELECT `card_id` `id`, `card_type` `type`, `card_type_arg` `type_arg`, `card_location` `location`, `card_location_arg` `location_arg`, `position` `position` FROM `cards` WHERE `card_location` ='set' AND `card_location_arg`='{$opponent}' AND position = '{$set}' ORDER BY card_type ASC LIMIT 1");
             
-            if(isset($assetCounts[$second_last_set['type']]))
+            if($second_last_set && isset($assetCounts[$second_last_set['type']]))
             {
                 if($assetCounts[$second_last_set['type']] >= 2)
                 {
@@ -1923,7 +1923,7 @@ trait PendingAdvancedTrait  // ATTENTION
             }
 
 
-            if($challenge_second_last_set == 1)
+            if(($challenge_second_last_set == 1) && $second_last_set)
             {
                 if($set % 2 == 0)
                 {
@@ -2097,7 +2097,7 @@ trait PendingAdvancedTrait  // ATTENTION
                 ]
             );
 
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
 
             if($card['type'] != 11)
             {
@@ -2284,7 +2284,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($this->player_id, -1);
+                $this->syncHand($this->player_id);
                 $g->addPending($opponent, "Challenge2Step3v2", 2);
 
 
@@ -2349,7 +2349,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($this->player_id, -2);
+                $this->syncHand($this->player_id);
                 $g->addPending($opponent, "Challenge2Step3", 2);
 
 
@@ -2524,7 +2524,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($this->player_id, -1);
+                $this->syncHand($this->player_id);
                 $g->addPending($next_player, "Challenge2Step3", $parg1);
             }
 
@@ -2572,7 +2572,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($this->player_id, -2);
+                $this->syncHand($this->player_id);
 
                 $g->addPending($next_player, "Challenge2Step3", $parg1);
             }
@@ -2689,7 +2689,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     'log' => $this->getCardLog($card['type']),
                 ]
             );
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             // Penny Jar = 2 Wilds : l'adversaire doit répondre avec 2 cartes ou une Penny Jar
             $next = ($card['type'] == 11) ? "Challenge2Step3v2" : "Challenge2Step3";
             $g->addPending($defenseur, $next, $parg1);
@@ -2711,7 +2711,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     'log' => $this->getCardLog($card['type']),
                 ]
             );
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             // Penny Jar = 2 Wilds : l'adversaire doit répondre avec 2 cartes ou une Penny Jar
             $next = ($card['type'] == 11) ? "Challenge2Step3v2" : "Challenge2Step3";
             $g->addPending($attaquant, $next, $parg1);
@@ -2803,7 +2803,7 @@ trait PendingAdvancedTrait  // ATTENTION
 
                 $new_position = $max_position_set_attaquant + 1;
                 
-                $g->DbQuery("UPDATE cards SET card_location_arg = {$attaquant}, position = {$new_position} WHERE position = '{$max_position_set_defenseur}' AND card_location_arg = '{$defenseur}'");
+                $g->DbQuery("UPDATE cards SET card_location_arg = {$attaquant}, position = {$new_position} WHERE card_location = 'set' AND position = '{$max_position_set_defenseur}' AND card_location_arg = '{$defenseur}'");
 
                 foreach ($cards_defi as $card_defi)
                 {
@@ -2843,8 +2843,8 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->set->inc($attaquant, 1);
-                $g->set->inc($defenseur, -1);
+                $this->syncSet($attaquant);
+                $this->syncSet($defenseur);
 
             }
         }
@@ -2896,8 +2896,8 @@ trait PendingAdvancedTrait  // ATTENTION
             {
                 $g->setGameStateValue("win_first_turn", 1);
 
-                $g->DbQuery("UPDATE cards SET card_location_arg = {$attaquant}, position = {$new_position_attaquant} WHERE position = '{$position_defenseur}' AND card_location_arg = '{$defenseur}'");
-                $g->DbQuery("UPDATE cards SET position = {$position_defenseur} WHERE position = '{$max_position_defenseur}' AND card_location_arg = '{$defenseur}'");
+                $g->DbQuery("UPDATE cards SET card_location_arg = {$attaquant}, position = {$new_position_attaquant} WHERE card_location = 'set' AND position = '{$position_defenseur}' AND card_location_arg = '{$defenseur}'");
+                $g->DbQuery("UPDATE cards SET position = {$position_defenseur} WHERE card_location = 'set' AND position = '{$max_position_defenseur}' AND card_location_arg = '{$defenseur}'");
 
                 foreach ($cards_defi as $card_defi)
                 {
@@ -2954,8 +2954,8 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->set->inc($attaquant, 1);
-                $g->set->inc($defenseur, -1);
+                $this->syncSet($attaquant);
+                $this->syncSet($defenseur);
             }
 
 
@@ -3000,7 +3000,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($attaquant, $draw);
+                $this->syncHand($attaquant);
                 $g->deck->inc(-$draw);
             }
 
@@ -3029,7 +3029,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($defenseur_first_turn, $draw);
+                $this->syncHand($defenseur_first_turn);
                 $g->deck->inc(-$draw);
             }
 
@@ -3058,7 +3058,7 @@ trait PendingAdvancedTrait  // ATTENTION
                     ]
                 );
 
-                $g->hand->inc($defenseur, $draw);
+                $this->syncHand($defenseur);
                 $g->deck->inc(-$draw);
             }
 

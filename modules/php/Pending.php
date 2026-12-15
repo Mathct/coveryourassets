@@ -327,16 +327,16 @@ class Pending extends Game
             );
 
             $this->majSetCounters($this->player_id);
-            $g->set->inc($this->player_id, 1);
+            $this->syncSet($this->player_id);
             $this->Lock();
 
             if($discard == 0)
             {
-                $g->hand->inc($this->player_id, -2);
+                $this->syncHand($this->player_id);
             }
             else
             {
-                $g->hand->inc($this->player_id, -1);
+                $this->syncHand($this->player_id);
             }
         
 
@@ -349,7 +349,7 @@ class Pending extends Game
             {
                 $newcards = $g->cards_DB->pickCards($need_cards, 'deck', $this->player_id);
                 $g->deck->inc(-$need_cards);
-                $g->hand->inc($this->player_id, $need_cards);
+                $this->syncHand($this->player_id);
 
                 $g->notify->player(
                         $this->player_id,
@@ -365,7 +365,7 @@ class Pending extends Game
             {
                 $newcards = $g->cards_DB->pickCards($count_deck, 'deck', $this->player_id);
                 $g->deck->set(0);
-                $g->hand->inc($this->player_id, $count_deck);
+                $this->syncHand($this->player_id);
 
                 $g->notify->player(
                         $this->player_id,
@@ -433,7 +433,7 @@ class Pending extends Game
             }
 
             else {
-                $g->hand->inc($this->player_id, -1);
+                $this->syncHand($this->player_id);
             }
 
             $g->addPendingFirst($this->player_id, "PlayerTurn");
@@ -572,7 +572,12 @@ class Pending extends Game
                $last_set[] = $card;
             }
         }
-        
+
+        // set introuvable (état incohérent) : on ne propose que l'annulation
+        if (empty($last_set)) {
+            $ret['buttons'][] = 'cancel_btn';
+            return $ret;
+        }
 
         foreach ($handCards as $handCard)
         {
@@ -651,7 +656,7 @@ class Pending extends Game
                 ]
             );
 
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             $g->addPending($opponent, "ChallengeStep3");
         }
 
@@ -689,6 +694,13 @@ class Pending extends Game
 
             $last_set[] = $card;
             }
+        }
+
+        // set du défenseur introuvable (état incohérent) : on ne propose que l'abandon
+        if (empty($last_set)) {
+            $ret['titleyou'] = clienttranslate('Challenge: ${you} must');
+            $ret['buttons'][] = 'abandon_btn';
+            return $ret;
         }
 
         foreach ($handCards as $handCard)
@@ -753,7 +765,7 @@ class Pending extends Game
                     'log' => $this->getCardLog($card['type']),
                 ]
             );
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             $g->addPending($defenseur, "ChallengeStep3");
         }
 
@@ -773,7 +785,7 @@ class Pending extends Game
                     'log' => $this->getCardLog($card['type']),
                 ]
             );
-            $g->hand->inc($this->player_id, -1);
+            $this->syncHand($this->player_id);
             $g->addPending($attaquant, "ChallengeStep3");
         }
 
@@ -852,7 +864,7 @@ class Pending extends Game
 
             $new_position = $max_position_set_attaquant + 1;
             
-            $g->DbQuery("UPDATE cards SET card_location_arg = {$attaquant}, position = {$new_position} WHERE position = '{$max_position_set_defenseur}' AND card_location_arg = '{$defenseur}'");
+            $g->DbQuery("UPDATE cards SET card_location_arg = {$attaquant}, position = {$new_position} WHERE card_location = 'set' AND position = '{$max_position_set_defenseur}' AND card_location_arg = '{$defenseur}'");
 
             foreach ($cards_defi as $card_defi)
             {
@@ -887,8 +899,8 @@ class Pending extends Game
                 ]
             );
 
-            $g->set->inc($attaquant, 1);
-            $g->set->inc($defenseur, -1);
+            $this->syncSet($attaquant);
+            $this->syncSet($defenseur);
 
         }
 
@@ -926,7 +938,7 @@ class Pending extends Game
                 ]
             );
 
-            $g->hand->inc($attaquant, $draw);
+            $this->syncHand($attaquant);
             $g->deck->inc(-$draw);
         }
 
@@ -955,7 +967,7 @@ class Pending extends Game
                 ]
             );
 
-            $g->hand->inc($defenseur, $draw);
+            $this->syncHand($defenseur);
             $g->deck->inc(-$draw);
         }
 
@@ -1254,6 +1266,22 @@ class Pending extends Game
         $paire = $g->getUniqueValueFromDB("SELECT COUNT(*) FROM cards WHERE card_location = 'set'AND card_location_arg = '{$player_id}' AND position = (SELECT MAX(position) FROM cards WHERE card_location = 'set' AND card_location_arg = '{$player_id}' AND position % 2 = 0)");
         $g->second_to_last_set->set($player_id, $impaire);
         $g->last_set->set($player_id, $paire);
+    }
+
+    /* recale le compteur de cartes en main sur la base (au lieu de inc +/-) */
+    function syncHand($player_id)
+    {
+        $g = game::$instance;
+        $count = (int) $g->getUniqueValueFromDB("SELECT COUNT(*) FROM cards WHERE card_location = 'hand' AND card_location_arg = '{$player_id}'");
+        $g->hand->set($player_id, $count);
+    }
+
+    /* recale le compteur de sets sur la base : nombre de positions distinctes */
+    function syncSet($player_id)
+    {
+        $g = game::$instance;
+        $count = (int) $g->getUniqueValueFromDB("SELECT COUNT(DISTINCT position) FROM cards WHERE card_location = 'set' AND card_location_arg = '{$player_id}'");
+        $g->set->set($player_id, $count);
     }
 
     function newRound()
